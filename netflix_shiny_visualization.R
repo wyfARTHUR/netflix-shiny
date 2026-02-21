@@ -1,6 +1,7 @@
 library(shiny)
 library(tidyverse)
 library(ggplot2)
+library(shinythemes)
 
 netflix <- readr::read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/master/data/2021/2021-04-20/netflix_titles.csv",
@@ -17,6 +18,7 @@ top_genres  <- netflix %>% count(genre, sort = TRUE) %>% slice_head(n = 12) %>% 
 top_ratings <- netflix %>% count(rating, sort = TRUE) %>% slice_head(n = 8) %>% pull(rating)
 
 ui <- fluidPage(
+  theme = shinytheme("darkly"),
   titlePanel("Netflix Content Explorer"),
 
   sidebarLayout(
